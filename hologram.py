@@ -297,6 +297,7 @@ def live(sc):
     fd=sys.stdin.fileno(); old=termios.tcgetattr(fd); old_suspend=signal.getsignal(signal.SIGTSTP); suspend=[False]
     def on_suspend(_sig,_frm): suspend[0]=True
     if hasattr(signal,'SIGTSTP'): signal.signal(signal.SIGTSTP,on_suspend)
+    for sig in (signal.SIGTERM, signal.SIGHUP): signal.signal(sig, lambda n, _: sys.exit(128 + n))
     def enter():
         tty.setcbreak(fd); sys.stdout.write('\x1b[?1049h\x1b[?25l\x1b[?1000h\x1b[?1006h'); sys.stdout.flush()
     def leave():
